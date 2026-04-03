@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelForge Studio | Modern Web & AI Development Agency</title>
+    <meta name="description" content="PixelForge Studio – A passionate 2-person web development agency building fast, scalable, and visually stunning digital experiences. React, Node.js, AI integration, and more.">
+    <meta name="keywords" content="web development agency, AI solutions, React developer, UI/UX design, PixelForge Studio, e-commerce websites, portfolio websites">
+    <meta property="og:title" content="PixelForge Studio | Modern Web & AI Agency">
+    <meta property="og:description" content="We build websites that stand out. Modern, fast, and scalable digital experiences.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating Background Blobs -->
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+        <div class="blob b4"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         NAVBAR
+    ═══════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main Navigation">
+        <div class="nav-inner">
+            <a href="#home" class="nav-logo" id="nav-logo-link" style="display:flex; align-items:center; gap:0.6rem; text-decoration:none;">
+                <img src="assets/logo.png" alt="PixelForge Logo" style="width:36px; height:36px; object-fit:contain; border-radius:50%; filter: drop-shadow(0 0 8px rgba(139,92,246,0.8)) drop-shadow(0 0 16px rgba(59,130,246,0.5));">
+                <span><span class="logo-pixel">Pixel</span><span class="logo-forge">Forge</span><span class="logo-dot">.</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks" role="list">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#iot-projects" class="nav-link">IoT Projects</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-nav" id="btn-hire-us">Hire Us</a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileOverlay">
+        <ul class="mobile-nav-links" id="mobileNavLinks">
+            <li><a href="#home" class="mob-link">Home</a></li>
+            <li><a href="#about" class="mob-link">About</a></li>
+            <li><a href="#skills" class="mob-link">Skills</a></li>
+            <li><a href="#services" class="mob-link">Services</a></li>
+            <li><a href="#iot-projects" class="mob-link">IoT Projects</a></li>
+            <li><a href="#pricing" class="mob-link">Pricing</a></li>
+            <li><a href="#contact" class="mob-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="home" class="hero" aria-label="Hero">
+        <!-- Floating shapes -->
+        <div class="hero-shapes" aria-hidden="true">
+            <div class="shape s1"></div>
+            <div class="shape s2"></div>
+            <div class="shape s3"></div>
+            <div class="shape s4"></div>
+            <div class="shape s5"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down" data-aos-duration="800">
+                <span class="badge-dot"></span> Available for new projects
+            </div>
+
+            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="900" data-aos-delay="100">
+                We Build Websites<br>
+                That <span class="text-gradient">Stand Out</span>
+            </h1>
+
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="900" data-aos-delay="250">
+                <span class="pill">Modern</span>
+                <span class="sep">•</span>
+                <span class="pill">Fast</span>
+                <span class="sep">•</span>
+                <span class="pill">Scalable</span>
+                Digital Experiences
+            </p>
+
+            <div class="hero-cta" data-aos="fade-up" data-aos-duration="900" data-aos-delay="400">
+                <a href="#contact" class="btn btn-primary glow-btn" id="cta-start-project">
+                    <i class="fas fa-rocket"></i> Start Your Project
+                </a>
+                <a href="#services" class="btn btn-outline" id="cta-explore-work">
+                    <i class="fas fa-eye"></i> Our Services
+                </a>
+            </div>
+
+            <div class="hero-stats" data-aos="fade-up" data-aos-duration="900" data-aos-delay="600">
+                <div class="stat">
+                    <span class="stat-num" data-target="2">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Years Coding</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-target="10">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Projects Built</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-target="5">0</span><span class="stat-plus"></span>
+                    <span class="stat-label">Tech Stacks</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint" data-aos="fade-up" data-aos-delay="1000">
+            <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="about" class="about section-pad" aria-label="About">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Our Story</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Two Developers.<br><span class="text-gradient">One Big Mission.</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                We help businesses build a powerful online presence from scratch
+            </p>
+
+            <div class="about-grid">
+                <!-- Mission Card -->
+                <div class="about-card glass" data-aos="fade-right" data-aos-delay="100">
+                    <div class="about-card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>We are a passionate 2-person team obsessed with delivering premium digital experiences. Every pixel is intentional, every line of code is clean, and every project is treated like it's our own.</p>
+                    <div class="about-mission-tag">
+                        <i class="fas fa-quote-left"></i>
+                        "We help businesses build a powerful online presence from scratch"
+                    </div>
+                </div>
+
+                <!-- Team Card -->
+                <div class="about-card glass" data-aos="fade-left" data-aos-delay="200">
+                    <div class="about-card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>The Team</h3>
+                    <div class="team-members">
+                        <div class="team-member">
+                            <div class="member-avatar"><i class="fas fa-user-ninja"></i></div>
+                            <div class="member-info">
+                                <strong>Sandeep K.</strong>
+                                <span>Full-Stack Developer & AI Engineer</span>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar"><i class="fas fa-user-astronaut"></i></div>
+                            <div class="member-info">
+                                <strong>Charan</strong>
+                                <span>MERN Stack Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Values Card -->
+                <div class="about-card glass about-values" data-aos="fade-up" data-aos-delay="300">
+                    <div class="about-card-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>What Sets Us Apart</h3>
+                    <div class="values-list">
+                        <div class="value-item"><i class="fas fa-check-circle"></i><span>Problem-First Development Mindset</span></div>
+                        <div class="value-item"><i class="fas fa-check-circle"></i><span>Modern Dev Practices (Git, CI/CD, Agile)</span></div>
+                        <div class="value-item"><i class="fas fa-check-circle"></i><span>Pixel-Perfect UI Precision</span></div>
+                        <div class="value-item"><i class="fas fa-check-circle"></i><span>Clean, Maintainable Codebase</span></div>
+                        <div class="value-item"><i class="fas fa-check-circle"></i><span>Transparent Communication</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SKILLS SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="skills" class="skills section-pad" aria-label="Skills">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Expertise</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Our <span class="text-gradient">Technical Arsenal</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                Battle-tested skills across the full development stack
+            </p>
+
+            <div class="skills-grid">
+                <!-- Skill 1 -->
+                <div class="skill-card glass" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="skill-icon-wrap" style="--icon-color: #61dafb;">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <h4>Frontend Development</h4>
+                            <span class="skill-pct">92%</span>
+                        </div>
+                        <p>HTML5, CSS3, JavaScript (ES6+), React.js — crafting blazing-fast, accessible UIs.</p>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" data-width="92"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="skill-card glass" data-aos="zoom-in" data-aos-delay="80">
+                    <div class="skill-icon-wrap" style="--icon-color: #68a063;">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <h4>Backend Development</h4>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <p>Node.js, Express, REST APIs, MongoDB — scalable server-side architecture.</p>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" data-width="85"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="skill-card glass" data-aos="zoom-in" data-aos-delay="160">
+                    <div class="skill-icon-wrap" style="--icon-color: #ff6bdf;">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <h4>UI/UX Design</h4>
+                            <span class="skill-pct">88%</span>
+                        </div>
+                        <p>Figma, design systems, user research, wireframing — beautiful and usable interfaces.</p>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" data-width="88"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="skill-card glass" data-aos="zoom-in" data-aos-delay="240">
+                    <div class="skill-icon-wrap" style="--icon-color: #f5c518;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <h4>AI Integration</h4>
+                            <span class="skill-pct">80%</span>
+                        </div>
+                        <p>OpenAI APIs, LLM pipelines, smart chatbots, automation — future-ready solutions.</p>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" data-width="80"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="skill-card glass" data-aos="zoom-in" data-aos-delay="320">
+                    <div class="skill-icon-wrap" style="--icon-color: #4ade80;">
+                        <i class="fas fa-gauge-high"></i>
+                    </div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <h4>Performance Optimization</h4>
+                            <span class="skill-pct">87%</span>
+                        </div>
+                        <p>Lighthouse 95+, lazy loading, caching, CDN — every millisecond counts.</p>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" data-width="87"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 6 -->
+                <div class="skill-card glass" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="skill-icon-wrap" style="--icon-color: #fb923c;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <h4>Database & DevOps</h4>
+                            <span class="skill-pct">78%</span>
+                        </div>
+                        <p>MongoDB, MySQL, Git/GitHub, deployment on Vercel/Netlify/VPS environments.</p>
+                        <div class="skill-bar-wrap">
+                            <div class="skill-bar" data-width="78"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack Badges -->
+            <div class="tech-badges" data-aos="fade-up" data-aos-delay="200">
+                <span class="tech-badge"><i class="fab fa-html5"></i> HTML5</span>
+                <span class="tech-badge"><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span class="tech-badge"><i class="fab fa-js-square"></i> JavaScript</span>
+                <span class="tech-badge"><i class="fab fa-react"></i> React</span>
+                <span class="tech-badge"><i class="fab fa-node-js"></i> Node.js</span>
+                <span class="tech-badge"><i class="fas fa-fire"></i> MongoDB</span>
+                <span class="tech-badge"><i class="fas fa-brain"></i> OpenAI API</span>
+                <span class="tech-badge"><i class="fab fa-git-alt"></i> Git</span>
+                <span class="tech-badge"><i class="fas fa-cloud"></i> Vercel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SERVICES SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="services" class="services section-pad" aria-label="Services">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">What We Do</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Services We <span class="text-gradient">Deliver</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                Comprehensive digital solutions designed to make your business shine
+            </p>
+
+            <div class="services-grid">
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="0" tabindex="0">
+                    <div class="service-glow"></div>
+                    <div class="service-icon" style="--s-color: #3b82f6;">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Business Websites</h3>
+                    <p>Professional, conversion-optimised websites that establish trust and drive real results for your brand.</p>
+                    <div class="service-tags">
+                        <span>Corporate</span><span>Landing Pages</span><span>SEO</span>
+                    </div>
+                </div>
+
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="80" tabindex="0">
+                    <div class="service-glow"></div>
+                    <div class="service-icon" style="--s-color: #a855f7;">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3>Portfolio Websites</h3>
+                    <p>Stunning, animated portfolios that make creatives and developers unforgettable to recruiters and clients.</p>
+                    <div class="service-tags">
+                        <span>Creative</span><span>Animated</span><span>Personal</span>
+                    </div>
+                </div>
+
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="160" tabindex="0">
+                    <div class="service-glow"></div>
+                    <div class="service-icon" style="--s-color: #f43f5e;">
+                        <i class="fas fa-cart-shopping"></i>
+                    </div>
+                    <h3>E-commerce Stores</h3>
+                    <p>Fast, secure online stores with seamless checkout, payment integration, and inventory management.</p>
+                    <div class="service-tags">
+                        <span>Shopping Cart</span><span>Payments</span><span>Admin Panel</span>
+                    </div>
+                </div>
+
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="240" tabindex="0">
+                    <div class="service-glow"></div>
+                    <div class="service-icon" style="--s-color: #f59e0b;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Based Solutions</h3>
+                    <p>Integrate intelligent chatbots, automation, and AI-powered features to supercharge your platform.</p>
+                    <div class="service-tags">
+                        <span>Chatbots</span><span>Automation</span><span>LLM</span>
+                    </div>
+                </div>
+
+                <div class="service-card glass" data-aos="fade-up" data-aos-delay="320" tabindex="0">
+                    <div class="service-glow"></div>
+                    <div class="service-icon" style="--s-color: #10b981;">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Website Redesign</h3>
+                    <p>Transform outdated, slow, or ugly websites into modern, high-performing digital experiences.</p>
+                    <div class="service-tags">
+                        <span>UX Audit</span><span>Redesign</span><span>Migration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ═══════════════════════════════════════════
+         IOT PROJECTS SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="iot-projects" class="iot-projects section-pad" aria-label="IoT Projects">
+        <div class="circuit-bg" aria-hidden="true"></div>
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Our Work</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                IoT Solutions & <span class="text-gradient">Smart Systems</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                Showcasing advanced hardware-software integrations and next-gen embedded concepts.
+            </p>
+
+            <div class="iot-grid">
+                <!-- Project 1 -->
+                <div class="iot-card glass" data-aos="fade-up" data-aos-delay="0">
+                    <div class="iot-card-accent"></div>
+                    <div class="iot-header">
+                        <div class="iot-icon-wrap" style="--c: #3b82f6;"><i class="fas fa-seedling"></i></div>
+                        <h3 class="iot-title">Smart Agriculture System</h3>
+                    </div>
+                    <p class="iot-desc">An IoT-based system that monitors soil moisture, temperature, and humidity in real time to optimize irrigation and improve crop yield.</p>
+                    <div class="iot-features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Real-time data monitoring</li>
+                            <li><i class="fas fa-check-circle"></i> Multi-sensor integration</li>
+                            <li><i class="fas fa-check-circle"></i> Automated pump control system</li>
+                            <li><i class="fas fa-check-circle"></i> Cloud dashboard visualization</li>
+                        </ul>
+                    </div>
+                    <div class="iot-tech">
+                        <span>Arduino</span><span>ESP32</span><span>Sensors</span><span>Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="iot-card glass" data-aos="fade-up" data-aos-delay="100">
+                    <div class="iot-card-accent"></div>
+                    <div class="iot-header">
+                        <div class="iot-icon-wrap" style="--c: #8b5cf6;"><i class="fas fa-house-signal"></i></div>
+                        <h3 class="iot-title">Smart Home Automation</h3>
+                    </div>
+                    <p class="iot-desc">A centralized home automation hub that controls lighting, security, and climate through voice commands and a responsive mobile app.</p>
+                    <div class="iot-features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Remote appliance control</li>
+                            <li><i class="fas fa-check-circle"></i> Voice assistant integration</li>
+                            <li><i class="fas fa-check-circle"></i> Automated routines & triggers</li>
+                            <li><i class="fas fa-check-circle"></i> Live security camera feeds</li>
+                        </ul>
+                    </div>
+                    <div class="iot-tech">
+                        <span>Raspberry Pi</span><span>Node-RED</span><span>MQTT</span><span>React Native</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="iot-card glass" data-aos="fade-up" data-aos-delay="200">
+                    <div class="iot-card-accent"></div>
+                    <div class="iot-header">
+                        <div class="iot-icon-wrap" style="--c: #22d3ee;"><i class="fas fa-cloud-sun-rain"></i></div>
+                        <h3 class="iot-title">IoT Weather Monitoring</h3>
+                    </div>
+                    <p class="iot-desc">A solar-powered weather station capturing atmospheric data to predict local weather trends via predictive AI models.</p>
+                    <div class="iot-features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Weather & air quality metrics</li>
+                            <li><i class="fas fa-check-circle"></i> Solar-powered node</li>
+                            <li><i class="fas fa-check-circle"></i> Historical data logging</li>
+                            <li><i class="fas fa-check-circle"></i> Early warning alerts system</li>
+                        </ul>
+                    </div>
+                    <div class="iot-tech">
+                        <span>ESP8266</span><span>BME280</span><span>AWS IoT</span><span>Next.js</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="iot-card glass" data-aos="fade-up" data-aos-delay="300">
+                    <div class="iot-card-accent"></div>
+                    <div class="iot-header">
+                        <div class="iot-icon-wrap" style="--c: #f59e0b;"><i class="fas fa-bolt-lightning"></i></div>
+                        <h3 class="iot-title">Smart Energy Monitoring</h3>
+                    </div>
+                    <p class="iot-desc">A non-invasive energy tracking system to analyze power consumption patterns, predict energy bills, and identify wastage.</p>
+                    <div class="iot-features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Real-time kW/h tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Phase load balancing</li>
+                            <li><i class="fas fa-check-circle"></i> Monthly bill forecasting</li>
+                            <li><i class="fas fa-check-circle"></i> Peak usage identification</li>
+                        </ul>
+                    </div>
+                    <div class="iot-tech">
+                        <span>CT Sensors</span><span>Node MCU</span><span>Grafana</span><span>InfluxDB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         IOT CLIENT REQUEST SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="iot-request" class="iot-request section-pad" aria-label="Submit IoT Idea">
+        <div class="particles-bg" id="particles-js-iot"></div>
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Have an IoT Idea?</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Let’s <span class="text-gradient">Build It</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                Tell us your problem or project idea — we’ll design, build, and deliver a smart solution.
+            </p>
+
+            <div class="request-grid">
+                <!-- Process Flow UI -->
+                <div class="process-flow" data-aos="fade-right" data-aos-delay="300">
+                    <h3 class="process-title">How It Works</h3>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="step-content">
+                                <h4>Step 1: Submit Your Idea</h4>
+                                <p>Share your vision, problem, or base concept.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon"><i class="fas fa-microscope"></i></div>
+                            <div class="step-content">
+                                <h4>Step 2: We Analyze</h4>
+                                <p>Our engineers evaluate the technical requirements.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon"><i class="fas fa-comments"></i></div>
+                            <div class="step-content">
+                                <h4>Step 3: We Contact You</h4>
+                                <p>We discuss the architecture and possibilities.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                            <div class="step-content">
+                                <h4>Step 4: Plan & Pricing</h4>
+                                <p>You get a detailed roadmap and transparent quote.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                            <div class="step-content">
+                                <h4>Step 5: Development Starts</h4>
+                                <p>We bring your smart solution to life.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Idea Submission Form -->
+                <div class="iot-form-wrap glass" data-aos="fade-left" data-aos-delay="400">
+                    <div class="form-glow"></div>
+                    <form id="iotIdeaForm" class="iot-form">
+                        <div class="input-row">
+                            <div class="input-wrap">
+                                <label for="iotName">Name</label>
+                                <input type="text" id="iotName" required placeholder="John Doe">
+                            </div>
+                            <div class="input-wrap">
+                                <label for="iotEmail">Email</label>
+                                <input type="email" id="iotEmail" required placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div class="input-row">
+                            <div class="input-wrap">
+                                <label for="iotPhone">Phone Number</label>
+                                <input type="tel" id="iotPhone" required placeholder="+91 98765 43210">
+                            </div>
+                            <div class="input-wrap">
+                                <label for="iotBudget" style="margin-bottom: 0.6rem; display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-dim);">Budget Range (Optional)</label>
+                                <div class="select-wrapper" style="position: relative;">
+                                    <select id="iotBudget" class="iot-select">
+                                        <option value="" disabled selected>Select a budget...</option>
+                                        <option value="5k-10k">₹5K – ₹10K</option>
+                                        <option value="10k-20k">₹10K – ₹20K</option>
+                                        <option value="20k+">₹20K+</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down select-icon" style="position: absolute; right: 1rem; top: 1rem; color: var(--text-muted); pointer-events: none;"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-wrap">
+                            <label for="iotTitle">Project Title / Idea Name</label>
+                            <input type="text" id="iotTitle" required placeholder="e.g. Smart Water Leak Detector">
+                        </div>
+
+                        <div class="input-wrap">
+                            <label for="iotDesc">Project Description</label>
+                            <textarea id="iotDesc" rows="4" required placeholder="Describe the problem you want to solve..."></textarea>
+                        </div>
+                        
+                        <p class="cta-text">Got a problem? We’ll turn it into a smart solution.</p>
+                        
+                        <div class="form-actions" style="display: flex; flex-direction: column; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary glow-btn submit-btn">
+                                <span>Submit Your Idea <i class="fas fa-paper-plane"></i></span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="iotSuccessMsg" class="success-msg hidden text-center" style="padding: 2rem 1rem;">
+                        <div class="success-icon" style="font-size: 3.5rem; color: #10b981; margin-bottom: 1rem;"><i class="fas fa-check-circle"></i></div>
+                        <h3 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem;">Idea Submitted Successfully! 🚀</h3>
+                        <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem;">Thanks for sharing your idea!<br>Our team will analyze your project and contact you soon with a plan and pricing.</p>
+                        <button id="iotResetBtn" class="btn btn-outline" style="border-radius: 50px;">Submit Another Idea</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <!-- ═══════════════════════════════════════════
+         WHY CHOOSE US
+    ═══════════════════════════════════════════ -->
+    <section id="why-us" class="why-us section-pad" aria-label="Why Choose Us">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Why PixelForge</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Reasons to <span class="text-gradient">Choose Us</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                Small team. Big impact. No compromises.
+            </p>
+
+            <div class="why-grid">
+                <div class="why-card glass" data-aos="fade-up" data-aos-delay="0">
+                    <div class="why-icon"><i class="fas fa-file-code"></i></div>
+                    <h4>Modern & Clean Code</h4>
+                    <p>We write scalable, well-documented code following industry best practices — no spaghetti, ever.</p>
+                </div>
+                <div class="why-card glass" data-aos="fade-up" data-aos-delay="80">
+                    <div class="why-icon"><i class="fas fa-bolt"></i></div>
+                    <h4>Fast Delivery</h4>
+                    <p>We work efficiently with clear milestones. Get a fully functional website in days, not months.</p>
+                </div>
+                <div class="why-card glass" data-aos="fade-up" data-aos-delay="160">
+                    <div class="why-icon"><i class="fas fa-mobile-screen"></i></div>
+                    <h4>Mobile-First Design</h4>
+                    <p>Every site we build is pixel-perfect on all screen sizes — from 320px to 4K displays.</p>
+                </div>
+                <div class="why-card glass" data-aos="fade-up" data-aos-delay="240">
+                    <div class="why-icon"><i class="fas fa-tag"></i></div>
+                    <h4>Affordable Pricing</h4>
+                    <p>Premium quality without the agency price tag. We believe great design should be accessible.</p>
+                </div>
+                <div class="why-card glass" data-aos="fade-up" data-aos-delay="320">
+                    <div class="why-icon"><i class="fas fa-headset"></i></div>
+                    <h4>Dedicated Support</h4>
+                    <p>We don't disappear after launch. You get ongoing support, quick fixes, and meaningful updates.</p>
+                </div>
+                <div class="why-card glass" data-aos="fade-up" data-aos-delay="400">
+                    <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h4>Secure & Reliable</h4>
+                    <p>Security-first mindset with HTTPS, sanitised inputs, and best-practice authentication flows.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PRICING SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="pricing" class="pricing section-pad" aria-label="Pricing">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Investment</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Transparent <span class="text-gradient">Pricing</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                No hidden fees. No surprises. Just great value.
+            </p>
+
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="pricing-card glass" data-aos="fade-up" data-aos-delay="0">
+                    <div class="plan-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 class="plan-name">Basic</h3>
+                    <div class="plan-price">
+                        <span class="currency">₹</span>5,000
+                    </div>
+                    <p class="plan-tagline">Perfect for startups & personal projects</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 1–3 Page Website</li>
+                        <li><i class="fas fa-check"></i> Mobile Responsive</li>
+                        <li><i class="fas fa-check"></i> Basic SEO Setup</li>
+                        <li><i class="fas fa-check"></i> Contact Form</li>
+                        <li><i class="fas fa-check"></i> 1 Month Free Support</li>
+                        <li class="feat-no"><i class="fas fa-xmark"></i> AI Features</li>
+                        <li class="feat-no"><i class="fas fa-xmark"></i> Backend/Database</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-plan" id="btn-basic-plan">Get Started</a>
+                </div>
+
+                <!-- Standard (Highlighted) -->
+                <div class="pricing-card glass plan-popular" data-aos="fade-up" data-aos-delay="120">
+                    <div class="popular-ribbon">Most Popular</div>
+                    <div class="plan-icon"><i class="fas fa-star"></i></div>
+                    <h3 class="plan-name">Standard</h3>
+                    <div class="plan-price">
+                        <span class="currency">₹</span>10,000
+                    </div>
+                    <p class="plan-tagline">Ideal for growing businesses</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Up to 7 Pages</li>
+                        <li><i class="fas fa-check"></i> Premium UI & Animations</li>
+                        <li><i class="fas fa-check"></i> Advanced SEO</li>
+                        <li><i class="fas fa-check"></i> Basic AI / Form Integration</li>
+                        <li><i class="fas fa-check"></i> 3 Months Free Support</li>
+                        <li><i class="fas fa-check"></i> Google Analytics Setup</li>
+                        <li class="feat-no"><i class="fas fa-xmark"></i> Full Backend System</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary btn-plan glow-btn" id="btn-standard-plan">Get Started</a>
+                </div>
+
+                <!-- Premium -->
+                <div class="pricing-card glass" data-aos="fade-up" data-aos-delay="240">
+                    <div class="plan-icon"><i class="fas fa-crown"></i></div>
+                    <h3 class="plan-name">Premium</h3>
+                    <div class="plan-price">
+                        <span class="currency">₹</span>20,000<span class="plan-plus">+</span>
+                    </div>
+                    <p class="plan-tagline">For enterprises & complex platforms</p>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> E-commerce / Custom App</li>
+                        <li><i class="fas fa-check"></i> Advanced AI Solutions</li>
+                        <li><i class="fas fa-check"></i> Full Backend & Database</li>
+                        <li><i class="fas fa-check"></i> Admin Dashboard</li>
+                        <li><i class="fas fa-check"></i> 1 Year Free Maintenance</li>
+                        <li><i class="fas fa-check"></i> Performance Guarantee</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-plan" id="btn-premium-plan">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA BANNER
+    ═══════════════════════════════════════════ -->
+    <section class="cta-section" aria-label="Call to Action">
+        <div class="cta-glow-orb cta-orb-left"></div>
+        <div class="cta-glow-orb cta-orb-right"></div>
+        <div class="container cta-inner" data-aos="zoom-in" data-aos-duration="900">
+            <h2 class="cta-headline">Let's Build Something <span class="text-gradient">Amazing Together</span></h2>
+            <p class="cta-sub">Ready to transform your online presence? We're just one message away.</p>
+            <a href="#contact" class="btn btn-primary btn-cta glow-btn" id="cta-contact-now">
+                <i class="fas fa-paper-plane"></i> Contact Us Now
+            </a>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="contact section-pad" aria-label="Contact">
+        <div class="container">
+            <div class="section-label" data-aos="fade-up">Get In Touch</div>
+            <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                Start Your <span class="text-gradient">Journey</span>
+            </h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="200">
+                Tell us about your project and we'll get back to you within 24 hours
+            </p>
+
+            <div class="contact-grid">
+                <!-- Info Panel -->
+                <div class="contact-info glass" data-aos="fade-right" data-aos-delay="100">
+                    <h3>Contact Information</h3>
+                    <p class="contact-info-sub">Reach out directly — we respond fast, we promise.</p>
+
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <span class="cd-label">Email</span>
+                            <a href="mailto:kadagalasandeep10b@gmail.com" class="cd-value">kadagalasandeep10b@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <span class="cd-label">Location</span>
+                            <span class="cd-value">India 🇮🇳 — Working Remotely Worldwide</span>
+                        </div>
+                    </div>
+
+
+                    <div class="response-tag">
+                        <i class="fas fa-clock"></i> Usually responds within 2 hours
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrap glass" data-aos="fade-left" data-aos-delay="100">
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Your Name</label>
+                                <div class="input-wrap">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="contactName" name="name" placeholder="John Doe" required autocomplete="name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address</label>
+                                <div class="input-wrap">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="contactEmail" name="email" placeholder="john@email.com" required autocomplete="email">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactService">Service Interested In</label>
+                            <div class="input-wrap">
+                                <i class="fas fa-layer-group"></i>
+                                <select id="contactService" name="service">
+                                    <option value="">Select a service...</option>
+                                    <option>Business Website</option>
+                                    <option>Portfolio Website</option>
+                                    <option>E-commerce Store</option>
+                                    <option>AI Solution</option>
+                                    <option>Website Redesign</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMsg">Your Message</label>
+                            <div class="input-wrap textarea-wrap">
+                                <i class="fas fa-comment-dots"></i>
+                                <textarea id="contactMsg" name="message" rows="5" placeholder="Tell us about your project, budget, and timeline..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-form glow-btn" id="btn-send-msg">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div class="form-success hidden" id="formSuccess">
+                        <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+                        <h4>Message Sent!</h4>
+                        <p>We'll be in touch within 24 hours. 🚀</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-top">
+            <div class="container footer-top-inner">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-pixel">Pixel</span><span class="logo-forge">Forge</span><span class="logo-dot">.</span>
+                    </div>
+                    <p>We forge digital experiences that leave lasting impressions. One pixel at a time.</p>
+                </div>
+                <div class="footer-links-wrap">
+                    <div class="footer-col">
+                        <h5>Navigate</h5>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                            <li><a href="#services">Services</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="#services">Business Websites</a></li>
+                            <li><a href="#services">E-commerce</a></li>
+                            <li><a href="#services">AI Solutions</a></li>
+                            <li><a href="#pricing">Pricing</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Connect</h5>
+                        <div class="social-icons">
+                            <a href="#" aria-label="LinkedIn" class="social-icon si-li"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="GitHub" class="social-icon si-gh"><i class="fab fa-github"></i></a>
+                            <a href="#" aria-label="Instagram" class="social-icon si-ig"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>© 2026 PixelForge Studio. Crafted with <i class="fas fa-heart" style="color:#f43f5e;"></i> in India.</p>
+                <p>All rights reserved. <a href="mailto:kadagalasandeep10b@gmail.com">kadagalasandeep10b@gmail.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
