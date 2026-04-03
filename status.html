@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelForge | Your Request is Under Review 🚀</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Main Style -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        body {
+            display: flex; flex-direction: column; min-height: 100vh;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .status-wrapper {
+            max-width: 600px; width: 100%; padding: 2rem; z-index: 2;
+        }
+        .status-card {
+            padding: 3rem 2rem; border-radius: 16px;
+            display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+        }
+        .status-icon-wrap {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1); display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: var(--blue); margin-bottom: 0.5rem;
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        .status-card h2 { font-family: 'Poppins'; font-size: 2rem; font-weight: 700; }
+        .status-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+        
+        .current-status {
+            padding: 1.5rem; background: rgba(0,0,0,0.2); width: 100%; border-radius: 12px;
+            margin-top: 1rem; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .status-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; margin-bottom: 0.5rem; }
+        
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.5em 1.2em; border-radius: 50px; font-size: 1rem; font-weight: 700; text-transform: uppercase;
+        }
+        .badge.blue { background: rgba(59, 130, 246, 0.15); color: var(--blue); border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge.yellow { background: rgba(245, 158, 11, 0.15); color: var(--orange); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge.purple { background: rgba(139, 92, 246, 0.15); color: var(--purple); border: 1px solid rgba(139, 92, 246, 0.3); }
+        .badge.green { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge.error { background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .btn-home { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    
+    <div class="particles-bg" id="particles-js"></div>
+
+    <div class="status-wrapper">
+        <!-- Success Screen -->
+        <div id="statusContainer" class="status-card glass">
+            <!-- Dynamic Content Injected Here by status.js -->
+        </div>
+    </div>
+
+    <!-- Particles JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS.load('particles-js', 'assets/particles.json', function() {});
+    </script>
+    <!-- Tracker Logic -->
+    <script src="js/status.js"></script>
+</body>
+</html>

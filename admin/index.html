@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelForge Admin | Client Management</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="dark-theme">
+
+    <!-- ═══════════════════════════════════════════
+         LOGIN OVERLAY
+    ═══════════════════════════════════════════ -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-box glass">
+            <h2><span class="text-gradient">PixelForge</span> Admin</h2>
+            <p>Sign in to manage client requests</p>
+            <form id="adminLoginForm">
+                <div class="input-wrap">
+                    <label for="adminEmail">Email Address</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@pixelforge.com">
+                </div>
+                <div class="input-wrap">
+                    <label for="adminPass">Password</label>
+                    <input type="password" id="adminPass" required placeholder="••••••••">
+                </div>
+                <div id="loginError" class="login-error hidden">Invalid credentials. Try again.</div>
+                <button type="submit" class="btn btn-primary glow-btn">Login</button>
+            </form>
+            <div class="login-hints">
+                <small>Demo: admin@pixelforge.com / pixeladmin@2005</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         DASHBOARD APP (Hidden until logged in)
+    ═══════════════════════════════════════════ -->
+    <div id="dashboardApp" class="dashboard-wrapper hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header" style="display:flex; align-items:center; gap:0.75rem;">
+                <img src="../assets/logo.png" alt="PixelForge Logo" style="width:32px; height:32px; object-fit:contain; border-radius:50%; filter: drop-shadow(0 0 8px rgba(139,92,246,0.8)) drop-shadow(0 0 16px rgba(59,130,246,0.5));">
+                <h2>Pixel<span>Forge.</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="overview">
+                    <i class="fas fa-chart-pie"></i> Overview
+                </a>
+                <a href="#" class="nav-item" data-view="leads">
+                    <i class="fas fa-database"></i> IoT Concept Leads
+                </a>
+                <a href="#" class="nav-item" data-view="messages">
+                    <i class="fas fa-envelope"></i> Contact Messages
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="nav-item text-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search clients, projects...">
+                </div>
+                <div class="topbar-profile">
+                    <div class="profile-info">
+                        <span class="role">Administrator</span>
+                        <span class="name">Admin User</span>
+                    </div>
+                    <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
+                </div>
+            </header>
+
+            <!-- VIEWS CONTAINER -->
+            <div class="views-container">
+                
+                <!-- VIEW: OVERVIEW -->
+                <section id="view-overview" class="view-section active">
+                    <h2 class="view-title">Dashboard Overview</h2>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card glass">
+                            <div class="metric-icon" style="--c: #3b82f6;"><i class="fas fa-inbox"></i></div>
+                            <div class="metric-info">
+                                <h3>Total Requests</h3>
+                                <p class="count" id="count-total">0</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon" style="--c: #3b82f6;"><i class="fas fa-search-plus"></i></div>
+                            <div class="metric-info">
+                                <h3>Under Review</h3>
+                                <p class="count" id="count-new">0</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon" style="--c: #f59e0b;"><i class="fas fa-spinner"></i></div>
+                            <div class="metric-info">
+                                <h3>In Progress</h3>
+                                <p class="count" id="count-progress">0</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="metric-icon" style="--c: #8b5cf6;"><i class="fas fa-check-circle"></i></div>
+                            <div class="metric-info">
+                                <h3>Completed</h3>
+                                <p class="count" id="count-completed">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity glass">
+                        <h3>Recent Activity</h3>
+                        <p class="text-muted">Select 'IoT Concept Leads' from the menu to manage them.</p>
+                    </div>
+                </section>
+
+                <!-- VIEW: IOT LEADS -->
+                <section id="view-leads" class="view-section hidden">
+                    <div class="view-header">
+                        <h2 class="view-title">IoT Concept Leads</h2>
+                        <button class="btn btn-outline" id="exportLeadsBtn"><i class="fas fa-download"></i> Export CSV</button>
+                    </div>
+                    
+                    <div class="table-container glass">
+                        <table class="data-table" id="leadsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Client Info</th>
+                                    <th>Project Title</th>
+                                    <th>Budget</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadsTableBody">
+                                <!-- JS Injected Rows -->
+                            </tbody>
+                        </table>
+                        <div id="noLeadsMsg" class="empty-state hidden">No leads found.</div>
+                    </div>
+                </section>
+
+                <!-- VIEW: MESSAGES (Placeholder) -->
+                <section id="view-messages" class="view-section hidden">
+                    <h2 class="view-title">Contact Messages</h2>
+                    <div class="table-container glass">
+                        <div class="empty-state">
+                            <i class="fas fa-envelope-open-text"></i>
+                            <p>No new general messages. Check IoT Leads for project requests.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         LEAD DETAILS MODAL
+    ═══════════════════════════════════════════ -->
+    <!-- TOAST NOTIFICATION -->
+    <div id="emailToast" class="email-toast hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="emailToastMsg">Email sent successfully!</span>
+    </div>
+
+    <!-- Lead Modal -->
+    <div id="leadModal" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3>Lead Details</h3>
+                <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="leadModalBody">
+                <!-- JS Injected Content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="deleteLeadBtn"><i class="fas fa-trash"></i> Delete</button>
+                <div style="display:flex; gap: 0.75rem;">
+                    <button class="btn btn-send-email glow-email" id="sendEmailBtn">
+                        <i class="fas fa-paper-plane"></i> Send Review Email
+                    </button>
+                    <button class="btn btn-primary" id="saveLeadBtn">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <!-- Admin JS -->
+    <script src="js/admin.js"></script>
+</body>
+</html>
