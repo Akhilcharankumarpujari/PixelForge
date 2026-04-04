@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const email = document.getElementById('adminEmail').value.trim();
     const pass = document.getElementById('adminPass').value;
 
-    if (email === 'admin@pixelforge.com' && pass === 'pixeladmin@2005') {
+    if (email === 'admin@Projexora.com' && pass === 'pixeladmin@2005') {
       localStorage.setItem('pf_admin_auth', 'true');
       showDashboard();
     } else {
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
       console.log('--- EMAILJS DEMO MODE (not yet configured) ---');
       console.log('Would send to:', lead.email);
       console.log('Subject: Your Project is Under Review 🚀');
-      console.log(`Message:\nHi ${lead.name},\nThank you for submitting your project idea.\nOur team is currently reviewing your requirements carefully.\nWe will get back to you soon with:\n✔ Project plan\n✔ Pricing details\nWe appreciate your patience.\n– PixelForge Studio Team`);
+      console.log(`Message:\nHi ${lead.name},\nThank you for submitting your project idea.\nOur team is currently reviewing your requirements carefully.\nWe will get back to you soon with:\n✔ Project plan\n✔ Pricing details\nWe appreciate your patience.\n– Projexora Team`);
       showToast(`✅ Demo: Email "sent" to ${lead.email}`, false);
     } else {
       // Real EmailJS send
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
         to_name:  lead.name,
         to_email: lead.email,
         project_title: lead.title,
-        from_name: 'PixelForge Studio Team'
+        from_name: 'Projexora Team'
       };
 
       const btn = sendEmailBtn;

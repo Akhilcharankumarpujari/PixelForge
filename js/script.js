@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   PIXELFORGE STUDIO — MAIN SCRIPT
+   Projexora — MAIN SCRIPT
    Handles: Cursor, Particles, Navbar, AOS, Skill Bars,
             Counter Animations, Mobile Menu, Contact Form
 ═══════════════════════════════════════════════════════ */
@@ -430,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
       console.log('--- SYSTEM: SENDING AUTO-CONFIRMATION EMAIL ---');
       console.log(`To: ${email}`);
       console.log(`Subject: Your Project Request Received 🚀`);
-      console.log(`Message:\nHi ${name},\n\nThank you for submitting your project idea to PixelForge Studio.\nOur team is currently reviewing your request.\nWe will contact you soon with:\n✔ Pricing\n✔ Plan of action\n\nStay tuned!\n– PixelForge Studio Team`);
+      console.log(`Message:\nHi ${name},\n\nThank you for submitting your project idea to Projexora.\nOur team is currently reviewing your request.\nWe will contact you soon with:\n✔ Pricing\n✔ Plan of action\n\nStay tuned!\n– Projexora Team`);
       console.log('-----------------------------------------------');
 
       // Simulate delay for realism (sending email)
@@ -458,6 +458,6 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ────────────────────────────────────────
      init done
   ──────────────────────────────────────── */
-  console.log('%cPixelForge Studio 🚀', 'color:#3b82f6; font-size:1.2rem; font-weight:700;');
+  console.log('%cProjexora 🚀', 'color:#3b82f6; font-size:1.2rem; font-weight:700;');
   console.log('%cWe build websites that stand out.', 'color:#8b5cf6; font-size:0.9rem;');
 });

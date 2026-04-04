@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PixelForge Studio | Modern Web & AI Development Agency</title>
-    <meta name="description" content="PixelForge Studio – A passionate 2-person web development agency building fast, scalable, and visually stunning digital experiences. React, Node.js, AI integration, and more.">
-    <meta name="keywords" content="web development agency, AI solutions, React developer, UI/UX design, PixelForge Studio, e-commerce websites, portfolio websites">
-    <meta property="og:title" content="PixelForge Studio | Modern Web & AI Agency">
+    <title>Projexora | Modern Web & AI Development Agency</title>
+    <meta name="description" content="Projexora – A passionate 2-person web development agency building fast, scalable, and visually stunning digital experiences. React, Node.js, AI integration, and more.">
+    <meta name="keywords" content="web development agency, AI solutions, React developer, UI/UX design, Projexora, e-commerce websites, portfolio websites">
+    <meta property="og:title" content="Projexora | Modern Web & AI Agency">
     <meta property="og:description" content="We build websites that stand out. Modern, fast, and scalable digital experiences.">
     <meta property="og:type" content="website">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,9 +50,30 @@
     ═══════════════════════════════════════════ -->
     <nav class="navbar" id="navbar" role="navigation" aria-label="Main Navigation">
         <div class="nav-inner">
-            <a href="#home" class="nav-logo" id="nav-logo-link" style="display:flex; align-items:center; gap:0.6rem; text-decoration:none;">
-                <img src="assets/logo.png" alt="PixelForge Logo" style="width:36px; height:36px; object-fit:contain; border-radius:50%; filter: drop-shadow(0 0 8px rgba(139,92,246,0.8)) drop-shadow(0 0 16px rgba(59,130,246,0.5));">
-                <span><span class="logo-pixel">Pixel</span><span class="logo-forge">Forge</span><span class="logo-dot">.</span></span>
+            <a href="#home" class="nav-logo" id="nav-logo-link" style="display:flex; flex-direction: column; text-decoration:none;">
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                    <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="pGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="50%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#ec4899" />
+                            </linearGradient>
+                            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                        </defs>
+                        <!-- White background ring to match the prompt image -->
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="url(#pGrad)" stroke-width="4" filter="url(#glow)"/>
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="url(#pGrad)" stroke-width="4" />
+                        <!-- Stylized P -->
+                        <path d="M 33 25 L 55 25 C 72 25 80 32 80 43 C 80 54 72 61 55 61 L 45 61 L 45 75 C 45 78 42 80 39 80 C 36 80 33 78 33 75 L 33 25 Z M 45 35 L 45 51 L 55 51 C 65 51 68 47 68 43 C 68 39 65 35 55 35 L 45 35 Z" fill="url(#pGrad)" filter="url(#glow)" />
+                        <path d="M 33 25 L 55 25 C 72 25 80 32 80 43 C 80 54 72 61 55 61 L 45 61 L 45 75 C 45 78 42 80 39 80 C 36 80 33 78 33 75 L 33 25 Z M 45 35 L 45 51 L 55 51 C 65 51 68 47 68 43 C 68 39 65 35 55 35 L 45 35 Z" fill="url(#pGrad)" />
+                    </svg>
+                    <span><span style="color: #fff; font-weight: 700; font-size: 1.4rem; font-family: 'Poppins', sans-serif;">Projexora</span></span>
+                </div>
+                <div style="font-size: 0.65rem; color: #94a3b8; font-weight: 400; margin-top: 0.1rem; letter-spacing: 0.5px;">Building Digital Experiences that Matter</div>
             </a>
             <ul class="nav-links" id="navLinks" role="list">
                 <li><a href="#home" class="nav-link active">Home</a></li>
@@ -101,8 +123,7 @@
             </div>
 
             <h1 class="hero-title" data-aos="fade-up" data-aos-duration="900" data-aos-delay="100">
-                We Build Websites<br>
-                That <span class="text-gradient">Stand Out</span>
+                Projexora —<br><span class="text-gradient">Building Digital Experiences</span>
             </h1>
 
             <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="900" data-aos-delay="250">
@@ -657,7 +678,7 @@
     ═══════════════════════════════════════════ -->
     <section id="why-us" class="why-us section-pad" aria-label="Why Choose Us">
         <div class="container">
-            <div class="section-label" data-aos="fade-up">Why PixelForge</div>
+            <div class="section-label" data-aos="fade-up">Why Projexora</div>
             <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
                 Reasons to <span class="text-gradient">Choose Us</span>
             </h2>
@@ -934,7 +955,7 @@
         </div>
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">
-                <p>© 2026 PixelForge Studio. Crafted with <i class="fas fa-heart" style="color:#f43f5e;"></i> in India.</p>
+                <p>© 2026 Projexora. Crafted with <i class="fas fa-heart" style="color:#f43f5e;"></i> in India.</p>
                 <p>All rights reserved. <a href="mailto:kadagalasandeep10b@gmail.com">kadagalasandeep10b@gmail.com</a></p>
             </div>
         </div>
